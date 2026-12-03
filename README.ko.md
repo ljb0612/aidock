@@ -4,6 +4,8 @@
 
 Claude Code 데스크톱 앱에서 Claude가 팀장이 되어 **Codex · agy(Antigravity) · OpenCode**와 함께 일하는 멀티 AI 팀 플러그인입니다. 모든 AI는 각자 로그인한 CLI로 돕니다. Codex · agy는 원하면 세션마다 API 키로 바꿔 쓸 수 있습니다.
 
+![AiDock 팀 패널: 전체 탭에서 팀원 셋의 역할과 사용량을 봅니다](assets/panel.png)
+
 > **Windows 전용 · Claude 데스크톱 앱 전용**입니다. AI 구독을 여러 개 쓰는 사람을 위해 만들었습니다.
 
 ## 무엇이 다른가
@@ -48,6 +50,19 @@ claude plugin marketplace add ljb0612/aidock
 - 자동으로 받기: Claude Code에서 `/plugin` → Marketplaces → `aidock`에서 자동 업데이트를 켭니다. 공식 마켓플레이스가 아니면 처음에는 꺼져 있습니다.
 - 손으로 받기: `claude plugin marketplace update aidock`을 실행한 뒤 `claude plugin update aidock@aidock`을 실행합니다. 한 프로젝트에만 설치했다면 두 번째 명령은 그 프로젝트 폴더에서 `--scope local`을 붙여 실행합니다.
 - 새 버전은 새로 여는 세션부터 적용됩니다.
+
+## 제거
+
+```powershell
+claude plugin uninstall aidock@aidock
+claude plugin marketplace remove aidock
+```
+
+- 한 프로젝트에만 설치했다면 첫 명령은 그 프로젝트 폴더에서 `--scope local`을 붙여 실행합니다.
+- 제거해도 AiDock이 만든 파일은 남습니다. 필요 없으면 Claude 데스크톱 앱을 끄고, 5분쯤 지나 엔진이 스스로 끝난 뒤 지웁니다.
+  - `%USERPROFILE%\.aidock\`: 설정 · 엔진 상태
+  - `%LOCALAPPDATA%\AiDock\`: 엔진 로그 · 되돌리기 스냅샷 · API 키로 바꾼 agy의 설정. 데스크톱 앱에서 켰다면 `%LOCALAPPDATA%\Packages\Claude_<id>\LocalCache\Local\AiDock\`입니다.
+  - 프로젝트마다 `.team/`: 회의록 · 토론 정리 · 역할 · 대화 기록
 
 ## 쓰는 법
 

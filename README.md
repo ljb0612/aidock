@@ -4,6 +4,10 @@
 
 A multi-AI team plugin for the Claude Code desktop app. Claude leads, and **Codex, agy (Antigravity) and OpenCode** work as its teammates. Every AI runs on its own CLI login. Codex and agy can switch to an API key for a session if you want.
 
+![AiDock team panel: the All tab shows the three teammates with their roles and usage](assets/panel.png)
+
+*Shown in Korean; the panel follows your Windows region format.*
+
 > **Windows only, Claude desktop app only.** Made for people who pay for several AI subscriptions.
 >
 > AiDock is in Korean or English, following your Windows regional format.
@@ -50,6 +54,19 @@ Then install it in one of two ways:
 - Automatic: in Claude Code, open `/plugin` → Marketplaces → `aidock` and turn on auto-update. It is off by default for marketplaces other than the official one.
 - Manual: run `claude plugin marketplace update aidock`, then `claude plugin update aidock@aidock`. If you installed it for one project, run the second command in that project's folder with `--scope local` added.
 - A new version applies from the next session you open.
+
+## Uninstall
+
+```powershell
+claude plugin uninstall aidock@aidock
+claude plugin marketplace remove aidock
+```
+
+- If you installed it for one project, run the first command in that project's folder with `--scope local` added.
+- Uninstalling leaves the files AiDock made. To remove them, close the Claude desktop app, wait about 5 minutes for the engine to stop on its own, then delete:
+  - `%USERPROFILE%\.aidock\`: settings and engine state
+  - `%LOCALAPPDATA%\AiDock\`: engine log, revert snapshots and the settings of agy on an API key. When started from the desktop app it is `%LOCALAPPDATA%\Packages\Claude_<id>\LocalCache\Local\AiDock\`.
+  - `.team/` in each project: meeting notes, discussion outcomes, roles and session history
 
 ## How to use
 
