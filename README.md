@@ -4,9 +4,7 @@
 
 A multi-AI team plugin for the Claude Code desktop app. Claude leads, and **Codex, agy (Antigravity) and OpenCode** work as its teammates. Every AI runs on its own CLI login. Codex and agy can switch to an API key for a session if you want.
 
-![AiDock team panel: the All tab shows the three teammates with their roles and usage](assets/panel.png)
-
-*Shown in Korean; the panel follows your Windows region format.*
+![AiDock team panel: the three teammate cards with role, model, permission and usage, each with a Direct question button](assets/en/panel.png)
 
 > **Windows only, Claude desktop app only.** Made for people who pay for several AI subscriptions.
 >
@@ -72,6 +70,19 @@ claude plugin marketplace remove aidock
 
 The full guide is in the **[manual](docs/manual.md)**. A short summary:
 
+A new session shows every teammate card on one screen (the picture at the top). **Tab view** in the header row splits the panel into an *All* tab and one tab per teammate, and **Single view** brings the cards back. The view you pick lasts for that session only. A card's own **Settings** button folds its role, model and permission into one line.
+
+<table>
+  <tr>
+    <td><img src="assets/en/tab-all.png" alt="Tab view: the All tab" width="380"></td>
+    <td><img src="assets/en/tab-codex.png" alt="Tab view: the Codex tab" width="380"></td>
+  </tr>
+  <tr>
+    <td><img src="assets/en/tab-agy.png" alt="Tab view: the agy tab with the card settings folded" width="380"></td>
+    <td><img src="assets/en/tab-opencode.png" alt="Tab view: the OpenCode tab" width="380"></td>
+  </tr>
+</table>
+
 - **Connect teammates:** they connect when a session opens. Turn off a teammate you don't need on its panel card (its program shuts down too).
 - **Ask Claude in plain words:** "Have Codex review this function", "Ask OpenCode to write the tests". Claude asks or assigns the work.
 - **Direct question:** use a card's direct-question box to ask or assign without going through Claude.
@@ -86,6 +97,8 @@ The full guide is in the **[manual](docs/manual.md)**. A short summary:
 ## Settings
 
 Open **Settings ▾** at the end of the panel's header row. Each setting is one value per user, for every project.
+
+![Settings ▾ opened: Engine updates (Automatic, Notify, Off, Update now) and Auto sleep (On, Off)](assets/en/settings.png)
 
 - **Engine updates: Automatic / Notify / Off.** How the teammates' CLIs (Codex, agy, OpenCode) are updated. The default is **Notify**.
   - Notify: when a teammate starts, AiDock only checks for a new version. If there is one, it shows a notification once and leaves 'New version x.y.z' on the teammate's card. Nothing is installed.
