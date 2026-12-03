@@ -4,7 +4,7 @@
 
 Claude Code 데스크톱 앱에서 Claude가 팀장이 되어 **Codex · agy(Antigravity) · OpenCode**와 함께 일하는 멀티 AI 팀 플러그인입니다. 모든 AI는 각자 로그인한 CLI로 돕니다. Codex · agy는 원하면 세션마다 API 키로 바꿔 쓸 수 있습니다.
 
-![AiDock 팀 패널: 전체 탭에서 팀원 셋의 역할과 사용량을 봅니다](assets/panel.png)
+![AiDock 팀 패널: 팀원 셋의 카드에서 역할 · 모델 · 권한 · 사용량을 보고, 바로 질문합니다](assets/ko/panel.png)
 
 > **Windows 전용 · Claude 데스크톱 앱 전용**입니다. AI 구독을 여러 개 쓰는 사람을 위해 만들었습니다.
 
@@ -68,6 +68,16 @@ claude plugin marketplace remove aidock
 
 자세한 사용법은 **[사용 설명서](docs/manual.ko.md)**에 있습니다. 아래는 짧은 요약입니다.
 
+새 세션의 패널은 팀원 카드를 한 화면에 모두 보여 줍니다 (맨 위 그림). 머리 줄의 '탭 보기'를 누르면 '전체'와 팀원마다 탭으로 나눠 보고, '단독 보기'로 돌아옵니다. 고른 보기는 그 세션에만 남습니다.
+
+<table>
+  <tr>
+    <td><img src="assets/ko/tab-codex.png" alt="탭 보기: Codex 탭" width="250"></td>
+    <td><img src="assets/ko/tab-agy.png" alt="탭 보기: agy 탭" width="250"></td>
+    <td><img src="assets/ko/tab-opencode.png" alt="탭 보기: OpenCode 탭" width="250"></td>
+  </tr>
+</table>
+
 - **팀원 연결:** 세션을 열면 팀원이 자동으로 연결됩니다. 쓰지 않을 팀원은 패널 카드에서 끄면 됩니다 (끄면 그 팀원의 프로그램도 내려갑니다).
 - **Claude에게 말로 맡기기:** "Codex에게 이 함수 리뷰 받아 줘", "OpenCode에게 테스트를 써 달라고 해"처럼 말하면 Claude가 질문하거나 작업을 맡깁니다.
 - **직접 질문:** 팀원 카드의 '직접 질문'으로 Claude를 거치지 않고 바로 묻거나 맡깁니다.
@@ -82,6 +92,8 @@ claude plugin marketplace remove aidock
 ## 설정
 
 패널 머리 줄의 **'설정 ▾'**에서 바꿉니다. 사용자마다 한 값이고 모든 프로젝트에 적용됩니다.
+
+![설정 ▾을 연 모습: 엔진 업데이트 (자동 · 알림 · 끔 · 지금 업데이트)와 자동 절전 (켬 · 끔)](assets/ko/settings.png)
 
 - **엔진 업데이트: 자동 / 알림 / 끔.** 팀원 CLI(Codex · agy · OpenCode)를 새 버전으로 올리는 방식입니다. 처음 값은 **알림**입니다.
   - 알림: 팀원을 켤 때 새 버전이 있는지만 확인합니다. 새 버전이 있으면 알림을 한 번 띄우고 팀원 카드에 '새 버전 x.y.z'를 남깁니다. 설치는 하지 않습니다.
