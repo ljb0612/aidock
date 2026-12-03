@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "aidock",
+  "description": "Multi-AI team for Claude Code: Codex, agy and OpenCode work as Claude's teammates. / Claude Code 멀티 AI 팀",
+  "owner": {
+    "name": "ljb0612",
+    "url": "https://github.com/ljb0612"
+  },
+  "plugins": [
+    {
+      "name": "aidock",
+      "description": "Team panel and team tools: Claude leads Codex, agy and OpenCode on their own CLI logins. Windows, Claude desktop app.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

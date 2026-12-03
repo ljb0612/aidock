@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "team": {
+      "type": "http",
+      "url": "http://127.0.0.1:${AIDOCK_PORT:-47390}/mcp",
+      "headersHelper": "node server/connect.cjs \"${CLAUDE_PROJECT_DIR}\""
+    }
+  }
+}

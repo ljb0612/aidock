@@ -1,0 +1,1 @@
+const COVER_ROWS=600;const UsageBackdrop=(_props,surface)=>{surface.onPointer(event=>{if(event.type==="down")surface.post({down:true})});const{Box}=surface.elements;return<Box height={COVER_ROWS}/>};export default UsageBackdrop;

@@ -1,0 +1,14 @@
+{
+  "name": "aidock",
+  "version": "0.0.93",
+  "description": "Multi-AI team for Claude Code: team panel and team tools (Codex, agy, OpenCode). / Claude Code 멀티 AI 팀: 팀 패널과 팀 도구",
+  "types": "./types/aidock.d.ts",
+  "author": {
+    "name": "ljb0612",
+    "url": "https://github.com/ljb0612"
+  },
+  "homepage": "https://github.com/ljb0612/aidock",
+  "repository": "https://github.com/ljb0612/aidock",
+  "privacyPolicyUrl": "https://github.com/ljb0612/aidock#privacy",
+  "license": "MIT"
+}
