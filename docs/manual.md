@@ -34,9 +34,10 @@ Contents
 
 | Area | What it does |
 |---|---|
-| **Header row** | *Reconnect* for all teammates, *Takeover on*, *Auto-delegate on*, *Settings ▾* |
+| **Header row** | *Takeover on*, *Reconnect* for all teammates, *Tab view* / *Single view*, *Auto-delegate on*, *Settings ▾* |
 | **Handed-off line** | A dimmed line under the header row: what this session handed to teammates (questions, tasks, discussions), the teammate limits used since and API tokens. It shows once something has been handed off ([8](#8-usage-and-takeover)) |
-| **Tabs** | An *All* tab plus one tab per teammate. *All* shows one row per teammate; click a name to open its tab, and turn it on or off at the right end of the row |
+| **Views** | A new session opens in **Single view**: every teammate card on one screen, with recent questions and tasks below. *Tab view* in the header row splits the panel into tabs, and *Single view* brings the cards back. The view you pick lasts for that session only |
+| **Tabs** (Tab view) | An *All* tab plus one tab per teammate. *All* shows one row per teammate; click a name to open its tab, and turn it on or off at the right end of the row |
 | **Teammate card** | One teammate's status, model, current work and direct question ([3](#3-teammate-cards)) |
 | **Question and task records** | What you sent, the answers, changed files and approval cards |
 | **Band above the input box** | A short team status while the panel is hidden |
