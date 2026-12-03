@@ -16,8 +16,9 @@ Claude Code 데스크톱 앱에서 Claude가 팀장이 되어 **Codex · agy(Ant
 
 - Windows 10 / 11 (x64). Windows 11에서 확인했습니다.
 - [Claude 데스크톱 앱](https://claude.ai/download) (Code 탭)과 Claude Code CLI(`claude`, 설치 명령에 씁니다)
+- Claude Code를 쓸 수 있는 Claude 요금제 (Pro · Max · Team 등)
 - [Node.js](https://nodejs.org/) 24 이상 (`node`가 PATH에 있어야 합니다)
-- [Git for Windows](https://git-scm.com/download/win)
+- [Git for Windows](https://git-scm.com/download/win) (팀원 작업을 되돌릴 때 씁니다. 프로젝트가 git 저장소일 필요는 없습니다)
 - 팀원으로 쓸 CLI: 가진 것만 있어도 됩니다. 각자 **공식 설치본(.exe)**으로 깔고 한 번 로그인해 둡니다.
   - [Codex](https://github.com/openai/codex) · agy (Antigravity CLI) · [OpenCode](https://github.com/anomalyco/opencode)
   - npm으로 깔아 `.cmd`만 있는 CLI는 설치되지 않은 것으로 보고 패널에서 숨깁니다.
@@ -90,7 +91,7 @@ AiDock은 따로 서버를 두지 않고, 아무것도 모으지 않습니다.
 
 - **AiDock이 스스로 밖으로 보내는 것:** 팀원 CLI의 엔진 업데이트 확인과 내려받기뿐입니다. 각 CLI의 공식 배포처로 갑니다: Codex는 OpenAI와 GitHub, agy는 Google의 업데이트 서버, OpenCode는 GitHub. 프로젝트나 개인 정보는 담지 않습니다. 엔진 업데이트를 '끔'으로 두고 '지금 업데이트'를 누르지 않으면, AiDock 스스로는 네트워크를 쓰지 않습니다.
 - **팀원에게 보내는 것:** 질문과 파일은 그 AI의 CLI와 로그인으로 그 서비스에 갑니다. 그 서비스의 약관과 개인정보 처리방침을 따릅니다. Claude도 마찬가지입니다. API 키로 바꾼 팀원은 그 CLI가 키로 OpenAI API · Gemini API에 바로 보내고, 그 API 계정의 약관과 요금을 따릅니다.
-- **이 PC에 남는 것:** 엔진은 이 PC 안(`127.0.0.1`)에서만 받습니다. 회의록 · 대화 기록 · 패널 기록은 프로젝트의 `.team/`에, 설정 · 키와 엔진 상태 (세션이 연 프로젝트 폴더 경로 등)는 `%USERPROFILE%\.aidock\`에, 엔진 로그와 API 키로 바꾼 agy의 설정 · 기록 (`AiDock\agy-api-home`)은 `%LOCALAPPDATA%` 아래에 남습니다. 승인 카드의 Windows 알림 (명령 · 파일 경로가 보임)은 카드가 끝날 때까지 알림 센터에 있습니다.
+- **이 PC에 남는 것:** 엔진은 이 PC 안(`127.0.0.1`)에서만 받습니다. 회의록 · 대화 기록 · 패널 기록은 프로젝트의 `.team/`에, 설정 · 키와 엔진 상태 (세션이 연 프로젝트 폴더 경로 등)는 `%USERPROFILE%\.aidock\`에, 엔진 로그, API 키로 바꾼 agy의 설정 · 기록 (`AiDock\agy-api-home`), 되돌리기용 스냅샷 (`AiDock\shadow`)은 `%LOCALAPPDATA%` 아래에 남습니다. 스냅샷은 팀원 작업마다 그 직전의 프로젝트 파일을 담아 두는 사본이고, 저절로 지워지지 않습니다 (`.gitignore`로 뺀 파일, `node_modules`, `.team/minutes` · `.team/logs`는 담지 않습니다). 승인 카드의 Windows 알림 (명령 · 파일 경로가 보임)은 카드가 끝날 때까지 알림 센터에 있습니다.
 - 로그인 정보는 AiDock이 읽거나 저장하지 않습니다. 로그인은 CLI마다 따로 갖고 있습니다. API 키는 사용자가 Windows 사용자 환경 변수에 둡니다. AiDock 엔진은 그 키를 그 키로 도는 팀원 CLI에만 넘기고, 상태 · 로그 · 기록 어디에도 남기지 않습니다.
 
 ## 지원

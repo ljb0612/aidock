@@ -18,8 +18,9 @@ A multi-AI team plugin for the Claude Code desktop app. Claude leads, and **Code
 
 - Windows 10 / 11 (x64). Tested on Windows 11.
 - The [Claude desktop app](https://claude.ai/download) (Code tab) and the Claude Code CLI (`claude`, used by the install commands)
+- A Claude plan that includes Claude Code (Pro, Max, Team and so on)
 - [Node.js](https://nodejs.org/) 24 or later (`node` on PATH)
-- [Git for Windows](https://git-scm.com/download/win)
+- [Git for Windows](https://git-scm.com/download/win) (used to revert teammate tasks; the project does not need to be a git repository)
 - The CLIs you want as teammates (any subset works), each installed from its **official installer (.exe)** and signed in once:
   - [Codex](https://github.com/openai/codex), agy (Antigravity CLI), [OpenCode](https://github.com/anomalyco/opencode)
   - A CLI installed only through npm (a `.cmd` shim) counts as not installed and is hidden from the panel.
@@ -92,7 +93,7 @@ AiDock has no server of its own and collects nothing.
 
 - **What AiDock itself sends out:** only the engine update checks and downloads for the teammate CLIs. They go to each CLI's official release source: OpenAI and GitHub for Codex, Google's update server for agy, GitHub for OpenCode. They carry no project or personal data. With Engine updates set to Off, and Update now not pressed, AiDock itself makes no network requests.
 - **What you send to teammates:** questions and files go to that AI's service through its own CLI and sign-in, under that service's terms and privacy policy. The same holds for Claude. A teammate switched to an API key sends straight to the OpenAI API or Gemini API with that key, under that API account's terms and charges.
-- **What stays on your PC:** the engine accepts connections only from this PC (`127.0.0.1`). Meeting notes, session history and panel logs are kept in the project's `.team/` folder, settings, keys and the engine's state (such as the project folders of open sessions) in `%USERPROFILE%\.aidock\`, and the engine log and the settings and history of agy on an API key (`AiDock\agy-api-home`) under `%LOCALAPPDATA%`. An approval card's Windows notification (showing the command or file path) stays in the notification center until the card ends.
+- **What stays on your PC:** the engine accepts connections only from this PC (`127.0.0.1`). Meeting notes, session history and panel logs are kept in the project's `.team/` folder, settings, keys and the engine's state (such as the project folders of open sessions) in `%USERPROFILE%\.aidock\`, and the engine log, the settings and history of agy on an API key (`AiDock\agy-api-home`) and revert snapshots (`AiDock\shadow`) under `%LOCALAPPDATA%`. A snapshot is a copy of the project files taken right before each teammate task, and snapshots are not removed automatically (files ignored by `.gitignore`, `node_modules`, `.team/minutes` and `.team/logs` are left out). An approval card's Windows notification (showing the command or file path) stays in the notification center until the card ends.
 - AiDock doesn't read or store your sign-in credentials. Each CLI keeps its own login. API keys stay in your Windows user environment variables. The AiDock engine passes a key only to the teammate CLI that runs on it, and never writes it to its state, logs or records.
 
 ## Support
