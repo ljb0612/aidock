@@ -32,6 +32,8 @@ Contents
 
 ## 2. The panel at a glance
 
+![Single view: the header row, the three teammate cards (two with their settings folded) and recent questions and tasks](../assets/en/panel.png)
+
 | Area | What it does |
 |---|---|
 | **Header row** | *Takeover on*, *Reconnect* for all teammates, *Tab view* / *Single view*, *Auto-delegate on*, *Settings ▾* |
@@ -45,6 +47,8 @@ Contents
 Status words: **Idle**, **Starting**, **Thinking**, **Answering**, **Awaiting approval**, **Error**. The status dot blinks while a teammate works. If a teammate's CLI isn't signed in, a red **● Sign-in needed** shows instead of the status, with how to sign in again ([11](#11-troubleshooting)).
 
 ## 3. Teammate cards
+
+![The Codex card in Tab view with its settings rows (role, model, permission) open](../assets/en/tab-codex.png)
 
 - **First row:** name, status, role and usage ring. A teammate with a newer CLI release shows *New version x.y.z*. If the last update check or install failed, it shows *Update check failed: …* or *Update failed: …* until the next one succeeds.
 - **Subscription | API (Codex and agy):** a two-part button just before *Settings* at the right of the first row. The chosen part is filled with the teammate's color.
@@ -158,6 +162,8 @@ Each finished task lists its changed files and has a **Revert task #n** button.
 ## 9. Settings
 
 Press **Settings ▾** in the header row to open it. Each setting is one row: its name, then its buttons (the chosen value is filled in). Hover over a button to see what it does. Each setting is one value per user, for every project.
+
+![Settings ▾ opened: Engine updates and Auto sleep](../assets/en/settings.png)
 
 ### Engine updates: Automatic / Notify / Off
 How the teammates' CLIs (Codex, agy, OpenCode) are updated. For updating AiDock itself, see [Updates in the README](../README.md#updates).
