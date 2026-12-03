@@ -25,7 +25,7 @@ Contents
 
 1. Finish *Requirements* and *Install* in the [README](../README.md).
 2. Open a **new session** on your project folder in the Claude desktop app.
-3. The **AiDock panel** opens on the right. If it's closed, press *Open panel* in the band above the input box.
+3. The **AiDock panel** opens on the right. If it's closed, press *Open panel* in the band above the input box, or type `/team`.
 4. Teammates connect when the session opens. A card that reads *Idle* is ready.
 
 > A teammate whose CLI isn't found on PATH doesn't appear in the panel ([11. Troubleshooting](#11-troubleshooting)).
@@ -177,6 +177,27 @@ How the teammates' CLIs (Codex, agy, OpenCode) are updated. For updating AiDock 
 - It carries on the conversation: agy and OpenCode reopen their previous session; Codex gets the recent questions and answers (up to 6 pairs).
 - A teammate with a running task, a pending approval, or a part in a running flow is never rested.
 
+### Colour theme: `/team-theme`
+You pick it with a command, not in the settings. It changes the background, text and accent colours of the Claude desktop app. There is no theme at first (the app's own look).
+
+| Command | What it does |
+|---|---|
+| `/team-theme` (or `/team-theme list`) | Shows the current theme and the themes you can pick |
+| `/team-theme <name>` | Applies that theme. The theme you pick is remembered, and later sessions open with it |
+| `/team-theme off` | Removes the theme and goes back to the app's own look |
+
+| Theme | Brightness | Names for the command (any of them) |
+|---|---|---|
+| Eye Comfort | Light | `eye-comfort` · `eyecomfort` |
+| Paper | Light | `paper` |
+| Urban Sage | Light | `urban-sage` · `urbansage` |
+| Clean Minimal | Light | `clean-minimal` · `cleanminimal` |
+| Obsidian Dark | Dark | `obsidian-dark` · `obsidiandark` |
+| Warm Latte | Light | `warm-latte` · `warmlatte` |
+
+- Spaces and capitals in the name don't matter (`Obsidian Dark` works too).
+- `/team-theme off` removes the app's whole theme, so a theme another plugin applied is removed too.
+
 ## 10. Record files
 
 Kept in the project's `.team/` folder.
@@ -200,7 +221,7 @@ Kept in the project's `.team/` folder.
 | Pressing *API* shows *No API key, so nothing changed* | Check that the key is in the Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy). After adding it, open a new session and choose it again ([3](#3-teammate-cards)) |
 | Questions end with *The API key was refused* | Check and fix the key in that environment variable, then open a new session and choose *API* again. Sessions already open keep the old key |
 | An approval press did nothing | Check that you also pressed **Send** at *Send '…'?* |
-| The panel isn't showing | Press *Open panel* in the band above the input box. Right after installing, open a new session |
+| The panel isn't showing | Press *Open panel* in the band above the input box, or type `/team`. Right after installing, open a new session |
 | No switch to the new version | See [Updates in the README](../README.md#updates). A new version applies from the next session you open |
 | The panel stays on *Retrying the AiDock engine connection: …* | The engine uses `127.0.0.1:47390`, an address reachable only from this PC. If another program uses that port, AiDock can't connect. See **Changing the port** below |
 

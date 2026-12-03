@@ -79,6 +79,7 @@ The full guide is in the **[manual](docs/manual.md)**. A short summary:
 - **Discuss, pipeline, relay:** `/aidock:discuss <topic>`, `/aidock:pipeline <feature>`. Ask Claude for a relay in plain words.
 - **Roles and auto-delegate:** set a role per teammate in the panel (Design · build, Research · UI, Test · tidy-up, and more). With auto-delegate on, Claude hands work to the teammate whose role fits (in that session only; a new session starts with it off).
 - **Usage:** click a teammate's usage ring to re-read and show its usage.
+- **Commands:** reopen a closed panel with `/team`. `/team-theme` recolours the Claude desktop app with an AiDock theme: `/team-theme` alone lists the themes and shows the current one, `/team-theme eye-comfort` (or another name) picks one, and `/team-theme off` goes back to the app's own look. There is no theme until you pick one, and the one you pick is used in later sessions too ([manual 9](docs/manual.md#9-settings)).
 - **Subscription or API key:** teammates start on the account each CLI is signed in to (your subscription). For Codex and agy, the *Subscription | API* switch in the card's header row moves that teammate to an API key for this session only. Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy), then choose it in a new session (no need to restart the app). Charges go to that API account ([manual, 3](docs/manual.md#3-teammate-cards)).
 - **Records:** meeting notes in `.team/minutes/`, discussion outcomes in `.team/DECISIONS.md`, roles in `.team/roles.json`.
 
