@@ -4,7 +4,7 @@
 
 A multi-AI team plugin for the Claude Code desktop app. Claude leads, and **Codex, agy (Antigravity) and OpenCode** work as its teammates. Every AI runs on its own CLI login. Codex and agy can switch to an API key for a session if you want.
 
-![AiDock team panel: the three teammate cards with role, model, permission and usage, each with a Direct question button](assets/en/panel.png)
+![AiDock team panel with Settings ▾ open: the three teammate cards with role, model, permission and usage, each with a Direct question button](assets/en/panel.png)
 
 > **Windows only, Claude desktop app only.** Made for people who pay for several AI subscriptions.
 >
@@ -51,6 +51,7 @@ Then install it in one of two ways:
 
 - Automatic: in Claude Code, open `/plugin` → Marketplaces → `aidock` and turn on auto-update. It is off by default for marketplaces other than the official one.
 - Manual: run `claude plugin marketplace update aidock`, then `claude plugin update aidock@aidock`. If you installed it for one project, run the second command in that project's folder with `--scope local` added.
+- New-version notice: so that you hear about a new version even without auto-update, AiDock checks the latest version in its public GitHub repository once a day when you open a session. If a new version is out, it shows a notification once and leaves *AiDock new version x.y.z* after *Settings ▾* in the panel's header row (hover over it to see how to update). You get the new version in one of the two ways above. With Engine updates set to Off in the panel's Settings ▾, there is no check.
 - A new version applies from the next session you open.
 
 ## Uninstall
@@ -78,7 +79,7 @@ A new session shows every teammate card on one screen (the picture at the top). 
     <td><img src="assets/en/tab-codex.png" alt="Tab view: the Codex tab" width="380"></td>
   </tr>
   <tr>
-    <td><img src="assets/en/tab-agy.png" alt="Tab view: the agy tab with the card settings folded" width="380"></td>
+    <td><img src="assets/en/tab-agy.png" alt="Tab view: the agy tab" width="380"></td>
     <td><img src="assets/en/tab-opencode.png" alt="Tab view: the OpenCode tab" width="380"></td>
   </tr>
 </table>
@@ -90,8 +91,8 @@ A new session shows every teammate card on one screen (the picture at the top). 
 - **Discuss, pipeline, relay:** `/aidock:discuss <topic>`, `/aidock:pipeline <feature>`. Ask Claude for a relay in plain words.
 - **Roles and auto-delegate:** set a role per teammate in the panel (Design · build, Research · UI, Test · tidy-up, and more). With auto-delegate on, Claude hands work to the teammate whose role fits (in that session only; a new session starts with it off).
 - **Usage:** click a teammate's usage ring to re-read and show its usage.
-- **Commands:** reopen a closed panel with `/team`. `/team-theme` recolours the Claude desktop app with an AiDock theme: `/team-theme` alone lists the themes and shows the current one, `/team-theme eye-comfort` (or another name) picks one, and `/team-theme off` goes back to the app's own look. There is no theme until you pick one, and the one you pick is used in later sessions too ([manual 9](docs/manual.md#9-settings)).
-- **Subscription or API key:** teammates start on the account each CLI is signed in to (your subscription). For Codex and agy, the *Subscription | API* switch in the card's header row moves that teammate to an API key for this session only. Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy), then choose it in a new session (no need to restart the app). Charges go to that API account ([manual, 3](docs/manual.md#3-teammate-cards)).
+- **Commands:** reopen a closed panel with `/team`. `/team-theme` recolours the Claude desktop app with an AiDock theme: `/team-theme` alone lists the themes and shows the current one, `/team-theme eye-comfort` (or another name) picks one, and `/team-theme off` goes back to the app's own look. There is no theme until you pick one. Picking or turning it off carries over to the other open sessions, and the one you pick is used in later sessions too ([manual 9](docs/manual.md#9-settings)).
+- **Subscription or API key:** teammates start on the account each CLI is signed in to (your subscription). For Codex and agy, turning on the *API* button in the card's header row moves that teammate to an API key for this session only (turn it off to go back to the subscription). Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy), then turn it on in a new session (no need to restart the app). Charges go to that API account ([manual, 3](docs/manual.md#3-teammate-cards)).
 - **Records:** meeting notes in `.team/minutes/`, discussion outcomes in `.team/DECISIONS.md`, roles in `.team/roles.json`.
 
 ## Settings
@@ -106,6 +107,7 @@ Open **Settings ▾** at the end of the panel's header row. Each setting is one 
   - Off: no checks, no installs.
   - Update now: in any mode, checks, installs and deletes old versions right away.
   - For OpenCode, an update replaces the `opencode.exe` on your PATH with the official GitHub release. AiDock starts agy with agy's own auto-update turned off.
+  - New versions of AiDock itself: with Notify or Automatic, AiDock only checks and tells you; with Off, it doesn't check ([Updates](#updates)).
 - **Auto sleep: On / Off.** The default is **On**. A teammate program unused for 15 minutes is shut down to free memory. The next question starts it again on its own and carries on the conversation.
 
 ## Good to know
@@ -122,7 +124,7 @@ Open **Settings ▾** at the end of the panel's header row. Each setting is one 
 
 AiDock has no server of its own and collects nothing.
 
-- **What AiDock itself sends out:** only the engine update checks and downloads for the teammate CLIs. They go to each CLI's official release source: OpenAI and GitHub for Codex, Google's update server for agy, GitHub for OpenCode. They carry no project or personal data. With Engine updates set to Off, and Update now not pressed, AiDock itself makes no network requests.
+- **What AiDock itself sends out:** only the engine update checks and downloads for the teammate CLIs, and the check for a new AiDock version. The teammate CLI requests go to each CLI's official release source: OpenAI and GitHub for Codex, Google's update server for agy, GitHub for OpenCode. The AiDock check reads one version file from AiDock's public GitHub repository once a day. They carry no project or personal data. With Engine updates set to Off, and Update now not pressed, AiDock itself makes no network requests.
 - **What you send to teammates:** questions and files go to that AI's service through its own CLI and sign-in, under that service's terms and privacy policy. The same holds for Claude. A teammate switched to an API key sends straight to the OpenAI API or Gemini API with that key, under that API account's terms and charges.
 - **What stays on your PC:** the engine accepts connections only from this PC (`127.0.0.1`). Meeting notes, session history and panel logs are kept in the project's `.team/` folder, settings, keys and the engine's state (such as the project folders of open sessions) in `%USERPROFILE%\.aidock\`, and the engine log, the settings and history of agy on an API key (`AiDock\agy-api-home`) and revert snapshots (`AiDock\shadow`) under `%LOCALAPPDATA%`. A snapshot is a copy of the project files taken right before each teammate task, and snapshots are not removed automatically (files ignored by `.gitignore`, `node_modules`, `.team/minutes` and `.team/logs` are left out). An approval card's Windows notification (showing the command or file path) stays in the notification center until the card ends.
 - AiDock doesn't read or store your sign-in credentials. Each CLI keeps its own login. API keys stay in your Windows user environment variables. The AiDock engine passes a key only to the teammate CLI that runs on it, and never writes it to its state, logs or records.

@@ -32,11 +32,11 @@ Contents
 
 ## 2. The panel at a glance
 
-![Single view: the header row, the three teammate cards (two with their settings folded) and recent questions and tasks](../assets/en/panel.png)
+![Single view with Settings ▾ open: the header row, Engine updates and Auto sleep, the three teammate cards with their settings rows open, and recent questions and tasks](../assets/en/panel.png)
 
 | Area | What it does |
 |---|---|
-| **Header row** | *Takeover on*, *Reconnect* for all teammates, *Tab view* / *Single view*, *Auto-delegate on*, *Settings ▾* |
+| **Header row** | *Takeover on*, *Reconnect* for all teammates, *Tab view* / *Single view*, *Auto-delegate on*, *Settings ▾*. When a new AiDock version is out, *AiDock new version x.y.z* at the end (section 9, Engine updates) |
 | **Handed-off line** | A dimmed line under the header row: what this session handed to teammates (questions, tasks, discussions), the teammate limits used since and API tokens. It shows once something has been handed off ([8](#8-usage-and-takeover)) |
 | **Views** | A new session opens in **Single view**: every teammate card on one screen, with recent questions and tasks below. *Tab view* in the header row splits the panel into tabs, and *Single view* brings the cards back. The view you pick lasts for that session only |
 | **Tabs** (Tab view) | An *All* tab plus one tab per teammate. *All* shows one row per teammate; click a name to open its tab, and turn it on or off at the right end of the row |
@@ -51,15 +51,15 @@ Status words: **Idle**, **Starting**, **Thinking**, **Answering**, **Awaiting ap
 ![The Codex card in Tab view with its settings rows (role, model, permission) open](../assets/en/tab-codex.png)
 
 - **First row:** name, status, role and usage ring. A teammate with a newer CLI release shows *New version x.y.z*. If the last update check or install failed, it shows *Update check failed: …* or *Update failed: …* until the next one succeeds.
-- **Subscription | API (Codex and agy):** a two-part button just before *Settings* at the right of the first row. The chosen part is filled with the teammate's color.
-  - **Subscription** (the default): the teammate runs on the account its CLI is signed in to.
-  - **API:** the teammate runs on an API key, and charges go to that API account. Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy). Then open a new session and choose it there (no need to restart the app). Without a key nothing changes and a notification says so. With a wrong key, questions end with *The API key was refused* ([11](#11-troubleshooting)).
+- **API (Codex and agy):** an on/off button just before *Settings* at the right of the first row. On, it is filled with the teammate's color; off, it is gray. Hover over it to see a tip like *On: the API key (OPENAI_API_KEY), billed per use · Off: your subscription*.
+  - **Off** (the default): the teammate runs on the account its CLI is signed in to (your subscription).
+  - **On:** the teammate runs on an API key, and charges go to that API account. Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy). Then open a new session and turn it on there (no need to restart the app). Without a key it doesn't turn on and a notification says so (the tip also says *No key, so it cannot be turned on*). With a wrong key, questions end with *The API key was refused* ([11](#11-troubleshooting)).
     ```powershell
     [Environment]::SetEnvironmentVariable('OPENAI_API_KEY', '<API key>', 'User')
     ```
-  - On API, the usage ring's place shows the tokens used on the API in this session, split as *API · input a · answer b · cache c*. Without a split it shows the total (*API · N tokens*), and *API · pay per use* until anything is known. No cost is calculated.
-  - It is per session, and a new session always starts on Subscription. Only the panel can switch it; Claude doesn't. It doesn't switch while the teammate is answering or working.
-  - After a switch, the next question starts a new conversation (the engine passes in the earlier questions and answers). On API, the chosen model, thinking level and fast mode aren't used (the two accounts list different models). Choices made on API aren't kept for the project, and switching back to Subscription brings back the ones this session used on Subscription.
+  - When it is on, the usage ring's place shows the tokens used on the API in this session, split as *API · input a · answer b · cache c*. Without a split it shows the total (*API · N tokens*), and *API · pay per use* until anything is known. No cost is calculated.
+  - It is per session, and a new session always starts with it off (subscription). Only the panel can turn it on or off; Claude doesn't. It doesn't switch while the teammate is answering or working.
+  - After turning it on or off, the next question starts a new conversation (the engine passes in the earlier questions and answers). When it is on, the chosen model, thinking level and fast mode aren't used (the two accounts list different models). Choices made while it is on aren't kept for the project, and turning it off brings back the ones this session used on the subscription.
   - agy on an API key runs apart from your usual agy, with its own settings and history folder, so it never touches your usual agy's Google sign-in.
   - A free-tier Gemini API key has very small limits (5 requests a minute for flash models).
 - **Settings rows:**
@@ -177,6 +177,7 @@ How the teammates' CLIs (Codex, agy, OpenCode) are updated. For updating AiDock 
 - **Update now**, at the end of the same row: in any mode, checks and installs the Codex, agy and OpenCode CLIs right away and deletes old versions.
 - For OpenCode, an update replaces the `opencode.exe` on your PATH with the official GitHub release.
 - AiDock starts agy with agy's own auto-update turned off. agy started outside AiDock is not affected.
+- **New-version notice for AiDock:** with Notify or Automatic, AiDock also checks the latest version of AiDock itself in its public GitHub repository once a day when you open a session. If a new version is out, it shows a notification once and leaves *AiDock new version x.y.z* after *Settings ▾* in the header row. Hover over it to see the two ways to update and that the update applies from the next new session. AiDock does not install itself: see [Updates in the README](../README.md#updates) for how to get it. With Off, this check is skipped too.
 
 ### Auto sleep: On / Off
 - The default is **on**. A teammate program unused for 15 minutes is shut down to free memory.
@@ -190,8 +191,8 @@ You pick it with a command, not in the settings. It changes the background, text
 | Command | What it does |
 |---|---|
 | `/team-theme` (or `/team-theme list`) | Shows the current theme and the themes you can pick |
-| `/team-theme <name>` | Applies that theme. The theme you pick is remembered, and later sessions open with it |
-| `/team-theme off` | Removes the theme and goes back to the app's own look |
+| `/team-theme <name>` | Applies that theme. The other open sessions follow within a few seconds, and the theme you pick is remembered, so later sessions open with it |
+| `/team-theme off` | Removes the theme and goes back to the app's own look. The other open sessions go back too |
 
 | Theme | Brightness | Names for the command (any of them) |
 |---|---|---|
@@ -226,7 +227,7 @@ Kept in the project's `.team/` folder.
 | Status is *Error* | Press *Reconnect*. If it persists, start that CLI in a terminal and check that it is still signed in |
 | The model list is empty | Press *Connect to get the model list* on the card, or *Connect all* |
 | Pressing *API* shows *No API key, so nothing changed* | Check that the key is in the Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy). After adding it, open a new session and choose it again ([3](#3-teammate-cards)) |
-| Questions end with *The API key was refused* | Check and fix the key in that environment variable, then open a new session and choose *API* again. Sessions already open keep the old key |
+| Questions end with *The API key was refused* | Check and fix the key in that environment variable, then open a new session and turn *API* on again. Sessions already open keep the old key |
 | An approval press did nothing | Check that you also pressed **Send** at *Send '…'?* |
 | The panel isn't showing | Press *Open panel* in the band above the input box, or type `/team`. Right after installing, open a new session |
 | No switch to the new version | See [Updates in the README](../README.md#updates). A new version applies from the next session you open |

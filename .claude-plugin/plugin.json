@@ -1,6 +1,6 @@
 {
   "name": "aidock",
-  "version": "0.0.93",
+  "version": "0.0.94",
   "description": "Multi-AI team for Claude Code: team panel and team tools (Codex, agy, OpenCode). / Claude Code 멀티 AI 팀: 팀 패널과 팀 도구",
   "types": "./types/aidock.d.ts",
   "author": {
