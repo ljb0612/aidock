@@ -98,7 +98,7 @@ claude plugin marketplace remove aidock
 - **역할 · 자동 분담:** 패널에서 팀원마다 역할(설계 · 개발, 조사 · UI, 테스트 · 정리 등)을 정합니다. 자동 분담을 켜면 Claude가 역할에 맞는 팀원에게 스스로 맡깁니다 (켠 세션에만, 새 세션은 꺼짐).
 - **사용량:** 팀원 카드의 사용량 고리를 누르면 사용량을 새로 읽어 보여 줍니다.
 - **명령:** 패널을 닫았으면 `/team`으로 다시 엽니다. `/team-theme`은 Claude 데스크톱 앱의 색을 AiDock 테마로 바꿉니다. `/team-theme`만 치면 테마 목록과 지금 테마가 나오고, `/team-theme 눈보호`처럼 이름으로 고르며, `/team-theme 끄기`로 앱 원래 모습으로 돌아갑니다. 처음에는 테마가 없고, 고르거나 끄면 열려 있는 다른 세션도 따라 바뀌며, 고른 테마는 다음 세션에도 씁니다 ([설명서 9](docs/manual.ko.md#9-설정)).
-- **구독 · API 키:** 팀원은 처음에 각 CLI에 로그인한 계정(구독)으로 돕니다. Codex · agy는 카드 머리줄의 'API' 단추를 켜면 이 세션에서만 API 키로 돕니다 (끄면 다시 구독). 키는 Windows 사용자 환경 변수(Codex `OPENAI_API_KEY`, agy `GEMINI_API_KEY`)에 넣고 새 세션에서 켭니다 (앱을 다시 켤 필요는 없습니다). 요금은 그 API 계정으로 나갑니다 ([설명서 3](docs/manual.ko.md#3-팀원-카드)).
+- **구독 · API 키:** 팀원은 처음에 각 CLI에 로그인한 계정(구독)으로 돕니다. Codex · agy는 카드 머리줄의 'API' 단추를 켜면 이 세션에서만 API 키로 돕니다 (끄면 다시 구독). 키는 Windows 사용자 환경 변수(Codex `OPENAI_API_KEY`, agy `GEMINI_API_KEY`)에 넣고 새 세션에서 켭니다 (앱을 다시 켤 필요는 없습니다). 요금은 그 API 계정으로 나갑니다. Codex 자체가 API 키로 로그인돼 있으면 (Codex 앱과 같은 로그인) 'API'를 꺼도 쓴 만큼 요금이 나갑니다 ([설명서 3](docs/manual.ko.md#3-팀원-카드)).
 - **기록:** 회의록 `.team/minutes/`, 토론 결론 `.team/DECISIONS.md`, 역할 `.team/roles.json`.
 
 ## 설정

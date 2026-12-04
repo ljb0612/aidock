@@ -52,7 +52,7 @@ Status words: **Idle**, **Starting**, **Thinking**, **Answering**, **Awaiting ap
 
 - **First row:** name, status, role and usage ring. A teammate with a newer CLI release shows *New version x.y.z*. If the last update check or install failed, it shows *Update check failed: …* or *Update failed: …* until the next one succeeds.
 - **API (Codex and agy):** an on/off button just before *Settings* at the right of the first row. On, it is filled with the teammate's color; off, it is gray. Hover over it to see a tip like *On: the API key (OPENAI_API_KEY), billed per use · Off: your subscription*.
-  - **Off** (the default): the teammate runs on the account its CLI is signed in to (your subscription).
+  - **Off** (the default): the teammate runs on the account its CLI is signed in to (your subscription). Codex uses the same sign-in as the Codex app and `codex login`. If that sign-in uses an API key, Codex bills per use even with *API* off. To use the subscription, sign in again with your ChatGPT account (`codex login`).
   - **On:** the teammate runs on an API key, and charges go to that API account. Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy). Then open a new session and turn it on there (no need to restart the app). Without a key it doesn't turn on and a notification says so (the tip also says *No key, so it cannot be turned on*). With a wrong key, questions end with *The API key was refused* ([11](#11-troubleshooting)).
     ```powershell
     [Environment]::SetEnvironmentVariable('OPENAI_API_KEY', '<API key>', 'User')
@@ -230,6 +230,7 @@ Kept in the project's `.team/` folder.
 | Questions end with *The API key was refused* | Check and fix the key in that environment variable, then open a new session and turn *API* on again. Sessions already open keep the old key |
 | An approval press did nothing | Check that you also pressed **Send** at *Send '…'?* |
 | The panel isn't showing | Press *Open panel* in the band above the input box, or type `/team`. Right after installing, open a new session |
+| A notice like *aidock: its prompt.compose hook was skipped …* | The Claude app shows it on company (Team or Enterprise) accounts and on PCs whose settings a company manages. It can appear once per session (and once more, as *session.compact*, when the conversation is summarized), but AiDock keeps working as usual. Nothing to do |
 | No switch to the new version | See [Updates in the README](../README.md#updates). A new version applies from the next session you open |
 | The panel stays on *Retrying the AiDock engine connection: …* | The engine uses `127.0.0.1:47390`, an address reachable only from this PC. If another program uses that port, AiDock can't connect. See **Changing the port** below |
 
