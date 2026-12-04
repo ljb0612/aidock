@@ -16,6 +16,14 @@ A multi-AI team plugin for the Claude Code desktop app. Claude leads, and **Code
 - **You stay in control of every change.** Teammates ask before they edit files or run commands (approval cards), and any finished task can be reverted in one step. Who did what is kept in the project's `.team/` folder as a work log and meeting notes.
 - **Every way of working, in one panel.** Discussions (rounds of opinions), relays (each teammate picks up the last result), pipelines (plan → design → build → check), roles, and per-teammate usage, all in a side panel of the Claude desktop app.
 
+## Architecture
+
+![AiDock architecture: Claude and the AiDock panel in the Claude desktop app connect to one AiDock engine on your PC; the engine runs the Codex, agy and OpenCode CLIs and keeps records on the PC, and each CLI talks to its own AI service with its own sign-in](assets/en/architecture.png)
+
+- One AiDock engine runs per Windows user. Every open Claude session and its panel connect to it inside this PC (`127.0.0.1`).
+- The engine starts each teammate's own CLI (`codex app-server`, `agy acp`, `opencode acp`) and keeps one conversation per working session.
+- Each CLI talks to its own AI service with its own sign-in (or an API key). Meeting notes, revert snapshots and settings stay on your PC ([Privacy](#privacy)).
+
 ## Requirements
 
 - Windows 10 / 11 (x64). Tested on Windows 11.
