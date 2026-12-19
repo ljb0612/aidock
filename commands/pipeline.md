@@ -1,29 +1,29 @@
 ---
-description: 파이프라인 (Pipeline) — 기획(agy) → 설계(Claude) → 구현(Codex) → 검증(리뷰 + 테스트)으로 작은 기능 하나를 끝까지 만든다 / Builds one small feature through plan → design → build → check (review + tests)
-argument-hint: <만들 기능 · 제약 / feature, constraints>
+description: Pipeline — builds one small feature end to end through Plan (agy) → Design (Claude) → Build (Codex) → Verify (review + tests)
+argument-hint: <feature, constraints>
 ---
 
-파이프라인으로 기능 하나를 만들어 줘. 할 일: $ARGUMENTS
+Build one feature with the pipeline. Task: $ARGUMENTS
 
-순서
-1. 할 일이 비었으면 무엇을 만들지 사용자에게 먼저 물어본다.
-2. 시작하기 전에 사용자에게 한 번에 확인한다 (짧게):
-   - 목표: … / 끝나는 조건: … 한 줄 (같은 줄을 3의 task 맨 위에 둔다).
-   - 검증 명령: 프로젝트를 보고 고른다 (package.json의 test 스크립트, node --test 등). 없거나 모르면 사용자에게 묻는다.
-   - 담당: 기본은 기획 agy · 설계 Claude · 구현 Codex · 리뷰는 만든 쪽이 아닌 다른 쪽 (구현이 Codex면 agy, 그 밖에는 Codex). 팀원에게 역할을 정해 두었으면 기획은 조사 · UI, 설계 · 구현은 설계 · 개발 역할의 팀원이 맡는다. OpenCode(팀의 로컬 LLM, 한도 없음)도 담당이 될 수 있다.
-   - 기획 · 설계가 끝나면 사용자 승인을 받고 넘어간다 (기본).
-   - 팀원 권한은 기본이 편집 자동이다: 작업 폴더 안의 편집은 묻지 않고, 명령은 팀 패널의 승인 카드로 묻는다. 바꾸는 것은 사용자가 원할 때만.
-3. team_pipeline start (task에 할 일과 제약, verify에 검증 명령) → team_pipeline run.
-4. 단계마다 결과 글 끝의 안내를 따른다:
-   - 팀원 단계 (기획 · 구현): run이 끝날 때까지 기다린다. 그동안 같은 파일을 고치지 않는다.
-   - Claude 단계 (설계): .team/PRD.md를 읽고 .team/DESIGN.md · .team/TASKS.md를 직접 쓴 뒤 done (note에 한두 줄 요약).
-   - 승인 대기: 산출물을 사용자에게 짧게 보여 주고 묻는다. 사용자가 승인하면 approve, 고칠 점을 주면 redo (feedback에 고칠 점). Claude가 대신 승인하지 않는다.
-   - 검증: run이 리뷰를 받아 오면 검증 명령을 직접 돌리고 verified (passed에 통과 여부, log에 출력 끝부분).
-   - 검증이 실패해 구현으로 되돌아가면 run으로 다시 돌린다. 한도를 넘어 멈추면 실패를 그대로 알린다.
-5. 끝나면 사용자에게 알린다: 만든 것, 바뀐 파일 (작업 결과의 폴더 변경), 검증 명령 결과, 리뷰 판정, 되돌리는 방법 (team_revert, 사용자가 원할 때만).
+Steps
+1. If the task is empty, first ask the user what to build.
+2. Before starting, confirm these with the user in one short message:
+   - One line 'Goal: … / Done when: …' (put the same line at the top of the task in step 3).
+   - Verify command: pick it from the project (the test script in package.json, node --test, etc.). If there is none or you aren't sure, ask the user.
+   - Owners: by default Plan agy · Design Claude · Build Codex · review by the side that didn't build it (agy if Codex built it, otherwise Codex). If agents have roles, Plan goes to the Research & UI agent and Design · Build go to the Design & build agent. OpenCode (the team's local LLM, no limit) can be an owner too.
+   - After Plan and Design, get the user's approval before moving on (default).
+   - The agents' permission defaults to Ask me: edits inside the working folder go ahead without asking, and commands ask through approval cards in the team panel. Change it only when the user wants.
+3. team_pipeline start (task: the task and constraints, verify: the verify command) → team_pipeline run.
+4. At each stage, follow the note at the end of the result:
+   - Agent stages (Plan · Build): wait until run finishes. Don't edit the same files meanwhile.
+   - Claude stage (Design): read .team/PRD.md, write .team/DESIGN.md · .team/TASKS.md yourself, then done (a one- or two-line summary in note).
+   - Waiting for approval: show the user the output briefly and ask. If the user approves, approve; if the user gives fixes, redo (fixes in feedback). Claude doesn't approve on the user's behalf.
+   - Verify: when run comes back with the review, run the verify command yourself and call verified (passed: whether it passed, log: the end of the output).
+   - If Verify fails and it goes back to Build, run it again with run. If it stops after the retry limit, report the failure as it is.
+5. When done, tell the user: what was built, the changed files (folder changes in the task result), the verify command result, the review verdict, and how to revert (team_revert, only if the user wants).
 
-지킬 것
-- 사용자에게 하는 말은 사용자가 쓰는 언어로 한다 (영어로 쓰면 영어로).
-- 승인 · 권한 · 되돌리기는 사용자가 정한다. Claude가 대신 정하지 않는다.
-- 팀원 하나가 답하지 못하면 (오류 · 바쁨) 그 사실을 알리고, 다시 할지 멈출지 사용자에게 묻는다.
-- 명령 승인 카드가 뜨면 사용자가 팀 패널에서 누른다고 알린다.
+Rules
+- Talk to the user in the language the user writes in.
+- Approvals, permissions and reverts are the user's call. Claude doesn't decide them.
+- If an agent can't answer (error · busy), say so and ask the user whether to retry or stop.
+- When a command approval card appears, tell the user to press it in the team panel.

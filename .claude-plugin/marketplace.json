@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "aidock",
-  "description": "Multi-AI team for Claude Code: Codex, agy and OpenCode work as Claude's teammates. / Claude Code 멀티 AI 팀",
+  "description": "Multi-AI team for Claude Code: Claude leads Codex, agy and OpenCode as its agents",
   "owner": {
     "name": "ljb0612",
     "url": "https://github.com/ljb0612"
