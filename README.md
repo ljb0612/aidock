@@ -6,6 +6,8 @@ A multi-AI team plugin for the Claude Code desktop app. Claude leads, and **Code
 
 ![AiDock team panel: the three agent cards with role, model, permission and usage, each with an Ask button](assets/panel.png)
 
+<sub>The screenshots show version 0.0.112. Since 0.0.115, *Ask* is called *Ask directly* and sits at the right end of the settings rows, *Off* is next to *Settings*, and the role names are new.</sub>
+
 > **Windows only, Claude desktop app only.** Made for people who pay for several AI subscriptions.
 >
 > AiDock's menus and messages are in English. What the AIs write follows the language of your conversation.
@@ -94,10 +96,10 @@ A new session shows every agent card on one screen (the picture at the top). **T
 
 - **Connect agents:** they connect when a session opens. Turn off an agent you don't need on its panel card (its program shuts down too).
 - **Ask Claude in plain words:** "Have Codex review this function", "Ask OpenCode to write the tests". Claude asks or assigns the work.
-- **Ask:** use a card's *Ask* box to ask or assign without going through Claude.
+- **Ask directly:** press *Ask directly* on a card to ask or assign without going through Claude.
 - **Approve and revert:** when an agent wants to do something its permission says to ask about (commands, files outside the folder and so on), an approval card appears in the panel. A finished task can be reverted.
 - **Discussion, pipeline, relay:** `/aidock:discuss <topic>`, `/aidock:pipeline <feature>`. Ask Claude for a relay in plain words.
-- **Roles and auto-delegate:** set a role per agent in the panel (Design & build, Research & UI, Test & cleanup, and more); it applies to that conversation, and a new conversation starts with the roles picked last. With auto-delegate on, Claude hands work to the agent whose role fits (in that session only; a new session starts with it off, and one Claude creates follows the creating session's team settings).
+- **Roles and auto-delegate:** set a role per agent in the panel (Development, Research & analysis, Test & review, and more); it applies to that conversation, and a new conversation starts with the roles picked last. With auto-delegate on, Claude hands work to the agent whose role fits (in that session only; a new session starts with it off, and one Claude creates follows the creating session's team settings).
 - **Usage:** click an agent's usage ring to re-read and show its usage.
 - **Commands:** reopen a closed panel with `/team`. `/team-theme` recolors the Claude desktop app with an AiDock theme: `/team-theme` alone lists the themes and shows the current one, `/team-theme eye-comfort` (or another name) picks one, and `/team-theme off` goes back to the app default. There is no theme until you pick one. Picking or turning it off carries over to the other open sessions, and the one you pick is used in later sessions too ([manual 9](docs/manual.md#9-settings)).
 - **Subscription or API key:** agents start on the account each CLI is signed in to (your subscription). For Codex and agy, turning on the *API* button in the card's header row moves that agent to an API key for this session only (turn it off to go back to the subscription; after restarting the app, the same session keeps it). Put the key in a Windows user environment variable (`OPENAI_API_KEY` for Codex, `GEMINI_API_KEY` for agy), then turn it on in the current session (no need to open a new session or restart the app). Charges go to that API account. If Codex itself is signed in with an API key (the same sign-in as the Codex app), it bills per use even with *API* off ([manual, 3](docs/manual.md#3-agent-cards)).

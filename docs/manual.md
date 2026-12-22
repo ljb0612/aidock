@@ -36,13 +36,15 @@ Contents
 
 ![Single view: the header row, the three agent cards with their settings rows open, and recent questions and tasks](../assets/panel.png)
 
+<sub>The pictures in this manual show version 0.0.112. Since 0.0.115, *Ask* is called *Ask directly* and sits at the right end of the settings rows, *Off* is next to *Settings*, and the role names are new. The text describes the current version.</sub>
+
 | Area | What it does |
 |---|---|
 | **Header row** | *Takeover on*, *Reconnect* for all agents, *Tab view* / *Single view*, *Auto-delegate on*, *Settings ▾*. When a new AiDock version is out, *AiDock x.y.z available* at the end (section 9, CLI updates). After 10 minutes without use, *IDLE · 14:05* appears at the end (when the panel last heard from the engine, with the date if not today): meanwhile the panel doesn't talk to the engine, so the cards don't update. Pressing it, sending a message, clicking the panel or returning to the session wakes it and fetches the latest at once. It stays awake while an agent is working or an approval card is open |
 | **Handed-off line** | A dimmed line under the header row: what this session handed to agents (questions, tasks, discussions), the agent limits used since and API tokens. It shows once something has been handed off ([8](#8-usage-and-takeover)) |
 | **Views** | A new session opens in **Single view**: every agent card on one screen, with recent questions and tasks below. *Tab view* in the header row splits the panel into tabs, and *Single view* brings the cards back. The view you pick lasts for that session only |
 | **Tabs** (Tab view) | An *All* tab plus one tab per agent. *All* shows one row per agent; click a name to open its tab, and turn it on or off at the right end of the row |
-| **Agent card** | One agent's status, model, current work and *Ask* box ([3](#3-agent-cards)) |
+| **Agent card** | One agent's status, model, current work and *Ask directly* box ([3](#3-agent-cards)) |
 | **Question and task records** | What you sent, the answers, changed files and approval cards |
 | **Band above the input box** | A short team status while the panel is hidden |
 
@@ -78,11 +80,11 @@ Status words: **Idle**, **Starting**, **Thinking**, **Answering**, **Waiting for
   - **What a new session starts with:** when Claude creates a new session in this project (worktree sessions included), the new session starts with the creating session's team settings: each agent's model, thinking level, fast mode, permission, *API* (with the choices made on it), on/off and role, plus Auto-delegate. A worktree session you create yourself in the app follows the session used most recently in the same repository, and a notice says which one (if it's the wrong one, change it in the panel). A session where you already changed a setting, or a reopened conversation, doesn't follow.
     - Before it creates one, tell Claude something like "create it with OpenCode off": that setting goes only into the next session it creates, and the current session stays as it is. Meanwhile a line with that setting and *Clear* shows at the top of the panel; it goes away if no session is created within 10 minutes.
     - A worktree session copies the main folder's roles and starting values once, when it is first opened, and is separate after that (roles changed in the worktree don't spread to the main folder).
-  - The *Settings* button at the right end of the first row collapses the settings rows into a one-line summary and back.
+  - The *Settings* button at the right of the first row collapses the settings rows into a one-line summary and back.
 - **Buttons:**
-  - **Ask:** ask or assign work to this agent without going through Claude ([4](#4-handing-out-work)).
-  - **Stop:** stops the current work.
-  - **Off / On:** takes the agent out of this session. It finishes its current work, then its program shuts down and frees memory. On/off is per session.
+  - **Ask directly:** at the right end of the settings rows (or of the one-line summary when they are collapsed). Asks or assigns work to this agent without going through Claude ([4](#4-handing-out-work)).
+  - **Stop:** appears to the left of *Ask directly* while the agent works, and stops the current work.
+  - **Off / On:** at the right end of the first row, after *Settings*. Takes the agent out of this session. It finishes its current work, then its program shuts down and frees memory. On/off is per session.
 
 ## 4. Handing out work
 
@@ -97,11 +99,17 @@ Claude has two team tools:
 - **Question:** read-only. The agent answers without changing files. Whatever its permission, reading files is allowed even outside the folder, and agy may also run commands that only read, such as search, listing, viewing files and git or svn queries. Commands that change files, or that AiDock doesn't recognize, are refused (the same goes for agents' answers in discussions and relays).
 - **Task:** the agent may edit files or run commands. Depending on its permission, it asks with an approval card before anything risky ([5](#5-approvals-and-revert)). Other sessions in the same folder can give agents file tasks at the same time. Within one session it's one at a time: while one runs, the panel shows a *File task running: …* band and that session takes no other file task.
 
-### Ask
-Press **Ask** on a card to open an input box inside the card.
+### Ask directly
+Press **Ask directly ▾** on a card to open an input box inside the card.
 1. Pick the type: **Question (read-only)** or **Task (edits files)**.
 2. Type and press Enter to send. Shift+Enter starts a new line.
-3. The result shows under the box and in the records. *Close question* closes the box.
+3. The result shows under the box and in the records. Press **Ask directly ▴** to close the box.
+
+### Commands of the agent's CLI
+A message that starts with one of the agent CLI's own commands runs as that command. For example, `/compact` shortens Codex's conversation so far. It works both in the *Ask directly* box and when you ask Claude ("run /compact on Codex").
+- Codex takes `/compact` and your Codex skills (`/<skill name>`). agy and OpenCode take the commands their CLI reports. To see the list, ask Claude for that agent's commands.
+- Commands for things AiDock manages (such as `/model` and `/clear`) and commands that keep running after the answer (such as `/loop` and `/goal`) aren't sent, and the reason is shown.
+- The agent's permission applies as usual.
 
 ### Reading answers
 - Long answers show only the beginning. **More** loads the rest.
@@ -144,14 +152,22 @@ Each finished task lists its changed files and has a **Revert task #n** button.
 |---|---|---|
 | **Discussion** | Claude and the agents give their views on one topic. One round by default; one more round only if objections or open issues remain. The outcome is written to `.team/DECISIONS.md` | `/aidock:discuss <topic, background, constraints>` or "Hold a team discussion on this" |
 | **Relay** | Each agent picks up the previous one's result and builds on it | "Relay it: agy researches, then Codex designs from that" |
-| **Pipeline** | One small feature from start to finish: Plan (agy) → Design (Claude) → Build (Codex) → Verify (review + tests). After each stage, Claude asks in the chat whether to go on | `/aidock:pipeline <feature, constraints>` |
+| **Pipeline** | One small feature from start to finish: Plan and Design (Claude) → Build (Codex) → Verify (review + tests). If agents have roles, Build goes to the *Development* agent and the review to the *Test & review* agent. After each stage, Claude asks in the chat whether to go on | `/aidock:pipeline <feature, constraints>` |
 
 - While a flow runs, its card in the panel shows rounds, turns, stages and each agent's answer. Discussion views appear as each agent answers.
-- During Takeover ([8](#8-usage-and-takeover)) the pipeline continues from the panel: *Approve <stage>* moves to the next stage, and *Hand over to <agent>* passes a stage owned by Claude or by an agent out of quota to another agent.
+- During Takeover ([8](#8-usage-and-takeover)) the pipeline continues from the panel: *Approve <stage>* moves to the next stage, and *Hand over to <agent>* passes a stage owned by Claude or by an agent out of quota to another agent (an agent whose role takes questions only is offered just for the review).
 
 ## 7. Roles and auto-delegate
 
-- **Roles:** pick one per agent under *Role* on the card (for example *Design & build*, *Research & UI*, *Test & cleanup*, *Analysis*, *Ideas*). A role you pick applies to that session (conversation) only, and reopening the same conversation brings it back. A new conversation starts with the roles picked last (`.team/roles.json`). Claude picks the agent whose role fits, and has an agent other than the one who built it do the review.
+- **Roles:** pick one per agent under *Role* on the card (the list is below). A role you pick applies to that session (conversation) only, and reopening the same conversation brings it back. A new conversation starts with the roles picked last (`.team/roles.json`). Claude picks the agent whose role fits, and has an agent other than the one who built it do the review.
+  - *Planning & design*: drafts a plan or design when Claude hands one over (otherwise Claude does both itself). Writes no code.
+  - *Development*: writes and fixes code, with basic tests and the docs that go with it.
+  - *Research & analysis* (questions only): reads sources, code and data, and reports findings with evidence.
+  - *UI/UX design*: designs and builds screens, user flows and wording.
+  - *Test & review*: reviews and checks work others made, and adds missing tests.
+  - *Summaries & extraction* (questions only): summarizes the files or text it is given and pulls out facts and figures.
+  - *Ideas* (questions only): challenges Claude's answer or offers other ideas.
+  - An agent with a *questions only* role changes no files, so tasks from Claude and the pipeline are refused. You can still give it a task yourself with *Ask directly*.
 - **Auto-delegate:** with *Auto-delegate on* in the header row (it then reads *Auto-delegate: on*), Claude hands work to the fitting agent on its own. When off, it delegates only when you ask. The switch applies **to that session only**: every new session starts with it off (a new session Claude creates follows the session that created it, [3](#3-agent-cards)), and it stays on in that session after reloading plugins (`/reload-plugins`). After restarting the app, reopening that session finds it still on.
   - Even when it is on, Claude opens a discussion only for decisions where designs split, changes that are hard to undo, or large edits.
 - **Agent report:** whether auto-delegate is on or off, AiDock tells Claude to start any answer that uses agent results with three lines.
@@ -166,7 +182,7 @@ Each finished task lists its changed files and has a **Revert task #n** button.
   - Limits are account-wide, so use from other sessions and projects is mixed in (*includes other sessions*).
   - *(includes a reset)* is added when the limit reset in between.
 - **Limit notices:** a notification pops up once when an agent or Claude passes 90% of a window.
-- **Takeover:** when Claude's limit runs out, Takeover turns on and you keep working with agents through *Ask* on the cards. It turns off when the limit resets. You can also switch it with *Takeover on / off* in the header row.
+- **Takeover:** when Claude's limit runs out, Takeover turns on and you keep working with agents through *Ask directly* on the cards. It turns off when the limit resets. You can also switch it with *Takeover on / off* in the header row.
 
 ## 9. Settings
 
@@ -243,6 +259,7 @@ Kept in the project's `.team/` folder. A worktree session in the Claude app keep
 | A notice like *aidock: its prompt.compose hook was skipped …* | The Claude app shows it on company (Team or Enterprise) accounts and on PCs whose settings a company manages. It can appear once per session (and once more, as *session.compact*, when the conversation is summarized), but AiDock keeps working as usual. Nothing to do |
 | No switch to the new version | See [Updates in the README](../README.md#updates). A new version applies from the next session you open |
 | The panel stays on *Retrying the AiDock engine connection: …* | The engine uses `127.0.0.1:47390`, an address reachable only from this PC. If another program uses that port, AiDock can't connect. See **Changing the port** below |
+| That message ends with *Dynamic Client Registration rejected (HTTP 404)* | Windows may not be able to start `node`, which AiDock uses to connect. Run `cmd /c node -v` in a terminal. If it fails, install [Node.js](https://nodejs.org/). If Node.js is already installed, your PATH may be too long: `cmd` can't use a PATH over 8,191 characters (system and user together), so remove entries you no longer need. Then quit the Claude desktop app completely and start it again. If `node` runs fine, use `/reload-plugins` or open a new session |
 
 **Changing the port:** in PowerShell, set the user environment variable `AIDOCK_PORT` to a port nothing else uses (for example 47391). Then quit the Claude desktop app completely and start it again.
 
