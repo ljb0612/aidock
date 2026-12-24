@@ -73,9 +73,9 @@ Status words: **Idle**, **Starting**, **Thinking**, **Answering**, **Waiting for
     - It shows only for models that have a fast tier, and its name is whatever Codex reports. With the settings rows collapsed, the summary line shows `⚡ Fast` while it is on.
     - Until you press it, Codex's own setting (`service_tier` in `config.toml`) applies. Once pressed, the choice stays with this project, and new sessions start with it.
   - **Permission:** what the agent asks you about during a task ([5](#5-approvals-and-revert)). Codex and agy choose from three levels, OpenCode from *Ask me* and *Full access*. A change applies from the next task.
-    - **Ask me** (the default): adding and changing files inside the folder doesn't ask, while riskier things such as commands or files outside the folder ask with an approval card. Codex doesn't ask for commands that work inside its sandbox, only for what the sandbox blocks, such as writing outside the folder or going online.
+    - **Ask me** (the default): adding and changing files inside the folder doesn't ask, while riskier things such as commands or files outside the folder ask with an approval card. Codex doesn't ask for commands that work inside its sandbox, only for what the sandbox blocks, such as writing outside the folder or going online. agy doesn't ask for commands that only read.
     - **Auto-review** (Codex and agy): an AI on the agent's side decides for you, so nothing asks. For Codex its auto-review decides, and the record shows *Codex auto-review*. agy runs in its own auto mode.
-    - **Full access:** nothing asks and everything is allowed (the record shows *full access*). Codex then runs without its sandbox, outside the folder and online too. Choose it only for folders you trust.
+    - **Full access:** nothing asks and everything is allowed (the record shows *full access*). The one exception is OpenCode deleting files, which is refused even then ([5](#deleting-files-with-opencode)). Codex then runs without its sandbox, outside the folder and online too. Choose it only for folders you trust.
   - The model, thinking level, fast mode and permission you pick stay with this project, and new sessions start with them. A session already open keeps its own choices when another session changes them, and gets them back when it reattaches after an app restart or an engine update.
   - **What a new session starts with:** when Claude creates a new session in this project (worktree sessions included), the new session starts with the creating session's team settings: each agent's model, thinking level, fast mode, permission, *API* (with the choices made on it), on/off and role, plus Auto-delegate. A worktree session you create yourself in the app follows the session used most recently in the same repository, and a notice says which one (if it's the wrong one, change it in the panel). A session where you already changed a setting, or a reopened conversation, doesn't follow.
     - Before it creates one, tell Claude something like "create it with OpenCode off": that setting goes only into the next session it creates, and the current session stays as it is. Meanwhile a line with that setting and *Clear* shows at the top of the panel; it goes away if no session is created within 10 minutes.
@@ -129,12 +129,29 @@ An approval card left unanswered is canceled after 10 minutes.
 
 With *Ask me*, OpenCode also asks with a card before every shell command (with *Full access* it doesn't). If you deny it, OpenCode stops that task there.
 
+agy runs commands that only read (`git status`, `git diff`, searching, viewing files and so on) without asking. Less certain ones, such as commands run through cmd or git run after moving to another folder, still ask with a card.
+
 **Windows notifications:** so you notice while looking at another session, a Windows notification also appears when an approval card arrives.
 - The first one shows briefly and stays in the notification center.
 - 2 minutes before the card runs out, it turns into a notification that stays on screen until you press *Dismiss*.
 - When the card ends (answered, timed out, or the task ended), the notification is removed from the notification center too.
 - The notification shows the Claude app's name and icon. Turning Claude off under Notifications in Windows Settings turns these off as well.
 - The notification shows the command or file path awaiting approval.
+
+### Deleting files with OpenCode
+OpenCode can't delete files during a task, not even with *Full access*. AiDock refuses commands that delete (`rm`, `del`, `Remove-Item`, `git clean` and so on), scripts whose code deletes, and commands it can't check (such as `Invoke-Expression`), and records each refusal as *AiDock rule*.
+
+- **After a refusal:** OpenCode carries on with the rest of the task without deleting, and lists the files to delete at the end of its answer. Delete them yourself or ask Claude to.
+- **Exception:** it may delete files it created itself with its write tool in the same task.
+- **Better not to ask it to delete:** being refused and trying again takes time. Instead of "delete it and make it again", say "make it in a new folder".
+- **What this can't stop:** another program deleting files while it runs (a build or a test, for example), and moving or overwriting files. Protect important folders with version control such as Git.
+
+**If you pressed *Always allow* before:** up to 0.0.115, OpenCode's cards had an *Always allow* button. OpenCode saves that choice for the project and stops asking AiDock, so this rule doesn't apply to whatever the choice covers. In PowerShell, in the project folder, list the saved choices with the first line. If there are any, remove them one by one with the second line, using each `id` (checked with OpenCode 2.6.7). If the list is `{"data":[]}`, there is nothing to do.
+
+```powershell
+opencode api permission.saved.list --standalone
+opencode api permission.saved.remove --standalone --param id=psv_...
+```
 
 ### Revert
 Each finished task lists its changed files and has a **Revert task #n** button.
@@ -145,6 +162,8 @@ Each finished task lists its changed files and has a **Revert task #n** button.
 - Files changed later by someone else, or files whose author is uncertain, are left alone.
 - Revert is hidden while a task is running.
 - If a task from another session in the same folder ran at the same time, files both tasks changed are left out of the revert, and a notice says they changed the same file. While that other task is still running, revert waits until it ends.
+- Revert works from snapshots of the folder taken before and after the task. If a snapshot can't be made, because the folder is very large (more than 2 minutes to save) or a file is locked, the task still runs but can't be reverted, and *Couldn't check the folder changes: …* appears.
+- Files left out by `.gitignore`, `node_modules` and other Git repositories inside the folder aren't in the snapshots, so they aren't reverted.
 
 ## 6. Ways of working together: discussion, relay, pipeline
 

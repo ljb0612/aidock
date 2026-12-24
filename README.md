@@ -97,7 +97,7 @@ A new session shows every agent card on one screen (the picture at the top). **T
 - **Connect agents:** they connect when a session opens. Turn off an agent you don't need on its panel card (its program shuts down too).
 - **Ask Claude in plain words:** "Have Codex review this function", "Ask OpenCode to write the tests". Claude asks or assigns the work.
 - **Ask directly:** press *Ask directly* on a card to ask or assign without going through Claude.
-- **Approve and revert:** when an agent wants to do something its permission says to ask about (commands, files outside the folder and so on), an approval card appears in the panel. A finished task can be reverted.
+- **Approve and revert:** when an agent wants to do something its permission says to ask about (commands, files outside the folder and so on), an approval card appears in the panel. A finished task can be reverted (this may not work in a very large folder). If OpenCode tries to delete files during a task, AiDock refuses ([manual, 5](docs/manual.md#5-approvals-and-revert)).
 - **Discussion, pipeline, relay:** `/aidock:discuss <topic>`, `/aidock:pipeline <feature>`. Ask Claude for a relay in plain words.
 - **Roles and auto-delegate:** set a role per agent in the panel (Development, Research & analysis, Test & review, and more); it applies to that conversation, and a new conversation starts with the roles picked last. With auto-delegate on, Claude hands work to the agent whose role fits (in that session only; a new session starts with it off, and one Claude creates follows the creating session's team settings).
 - **Usage:** click an agent's usage ring to re-read and show its usage.
