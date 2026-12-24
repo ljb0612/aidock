@@ -2,6 +2,11 @@
 
 버전마다 한국어 한 줄, 영어 한 줄. / One Korean line and one English line per version.
 
+## 0.0.119 — 2026-12-25
+
+- **전에 누른 OpenCode의 'Always allow'가 파일 지우기 금지를 비켜 가던 것을 고쳤습니다.** 이제 AiDock이 켜는 OpenCode는 저장된 허용이 있어도 AiDock에 다시 묻습니다. 저장된 허용을 직접 지우지 않아도 되고, 따로 쓰는 OpenCode에는 영향이 없습니다. 권한이 'Ask me'면 전에 허용해 둔 명령에도 승인 카드가 다시 뜹니다. / **Fixed: an *Always allow* pressed earlier for OpenCode got around the rule against deleting files.** The OpenCode that AiDock starts now asks AiDock again even when a choice was saved. You don't need to remove saved choices yourself, and OpenCode you run on your own isn't affected. With *Ask me*, commands you had always allowed bring up approval cards again.
+- OpenCode가 그래도 AiDock에 묻지 않고 편집이나 명령을 돌렸으면, 그 작업의 승인 기록에 '… ran without asking AiDock'으로 알려 줍니다. / If OpenCode still runs an edit or a command without asking AiDock, that task's approval record now says *… ran without asking AiDock*.
+
 ## 0.0.118 — 2026-12-24
 
 - **OpenCode가 작업 중에 파일을 지우지 못합니다.** 권한이 'Full access'여도 지우는 명령, 지우는 코드가 든 스크립트, 무엇을 돌리는지 볼 수 없는 명령을 거절하고, OpenCode는 나머지 일을 이어서 합니다. 같은 작업에서 OpenCode가 쓰기 도구로 새로 만든 파일은 지울 수 있습니다. 전에는 'Full access'면 묻지 않고 지울 수 있었습니다. 막지 못하는 경우는 설명서 5절에 있습니다. / **OpenCode can no longer delete files during a task.** Even with *Full access*, AiDock refuses commands that delete, scripts whose code deletes, and commands it can't check, and OpenCode carries on with the rest of the task. It may still delete files it created itself with its write tool in the same task. Before, *Full access* let it delete without asking. Section 5 of the manual lists what this can't stop.

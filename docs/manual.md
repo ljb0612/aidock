@@ -146,7 +146,9 @@ OpenCode can't delete files during a task, not even with *Full access*. AiDock r
 - **Better not to ask it to delete:** being refused and trying again takes time. Instead of "delete it and make it again", say "make it in a new folder".
 - **What this can't stop:** another program deleting files while it runs (a build or a test, for example), and moving or overwriting files. Protect important folders with version control such as Git.
 
-**If you pressed *Always allow* before:** up to 0.0.115, OpenCode's cards had an *Always allow* button. OpenCode saves that choice for the project and stops asking AiDock, so this rule doesn't apply to whatever the choice covers. In PowerShell, in the project folder, list the saved choices with the first line. If there are any, remove them one by one with the second line, using each `id` (checked with OpenCode 2.6.7). If the list is `{"data":[]}`, there is nothing to do.
+**If you pressed *Always allow* before:** up to 0.0.115, OpenCode's cards had an *Always allow* button, and OpenCode saves that choice for the project. The OpenCode that AiDock starts doesn't use these saved choices, so the rule against deleting still applies, and with *Ask me* the commands you had always allowed ask again. The saved choices aren't removed, so OpenCode you run on your own works as before.
+
+**If the approval record says *… ran without asking AiDock*:** OpenCode ran that edit or command without asking AiDock. Neither the rule against deleting nor the permission applied to it, so check the changed files. This can happen with an OpenCode version where the setting that turns off saved choices doesn't work (it works in 2.6.7). In that case, list the saved choices with the first line below, in PowerShell in the project folder. If there are any, remove them one by one with the second line, using each `id`.
 
 ```powershell
 opencode api permission.saved.list --standalone
